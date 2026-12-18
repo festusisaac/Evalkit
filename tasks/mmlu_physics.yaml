@@ -1,0 +1,13 @@
+name: mmlu_physics
+dataset: cais/mmlu
+subset: high_school_physics
+split: test
+input_field: question
+target_field: answer
+choices_field: choices
+prompt_template: |
+  Answer the multiple-choice question. End with a line "Answer: <letter>".
+  {input}
+scorer: multiple_choice
+limit: 100
+seed: 42

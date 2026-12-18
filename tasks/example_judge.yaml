@@ -1,0 +1,12 @@
+# Example of a local JSONL task scored by an LLM judge.
+# Run with: uv run evalkit run tasks/example_judge.yaml -m <model> --judge <different-model>
+name: example_judge
+dataset: data/example.jsonl
+input_field: question
+target_field: answer
+prompt_template: |
+  Answer the question concisely.
+  Question: {input}
+scorer: llm_judge
+limit: 100
+seed: 42

@@ -1,0 +1,22 @@
+# Secrets
+.env
+
+# EvalKit cache + results (large, contains raw model outputs)
+evalkit.db
+*.db-journal
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

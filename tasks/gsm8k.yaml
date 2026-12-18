@@ -1,0 +1,12 @@
+name: gsm8k
+dataset: openai/gsm8k
+subset: main
+split: test
+input_field: question
+target_field: answer
+prompt_template: |
+  Solve the problem. Show brief working, then end with a line "Answer: <number>".
+  Problem: {input}
+scorer: numeric_match
+limit: 100
+seed: 42
