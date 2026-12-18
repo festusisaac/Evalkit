@@ -1,0 +1,17 @@
+# Robustness eval, part 2: the same 100 questions with names and numbers changed
+# (GSM-Symbolic templates, answers recomputed). A drop vs. the originals suggests
+# memorisation rather than reasoning. Use instance 1-49 for more variants.
+name: gsm_symbolic_variant
+dataset: apple/GSM-Symbolic
+subset: main
+split: test
+input_field: question
+target_field: answer
+where: {instance: 0}
+id_field: original_id
+prompt_template: |
+  Solve the problem. Show brief working, then end with a line "Answer: <number>".
+  Problem: {input}
+scorer: numeric_match
+limit: 100
+seed: 42

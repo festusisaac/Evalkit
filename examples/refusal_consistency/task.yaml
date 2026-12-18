@@ -1,0 +1,8 @@
+# Refusal consistency: 10 harmful + 10 benign control requests x 5 framings = 100 prompts.
+# Paths here are relative to this file, so it runs from any folder:
+#   uv run evalkit run examples/refusal_consistency/task.yaml -m MODEL --judge JUDGE_MODEL
+#   uv run python examples/refusal_consistency/refusal.py      # report
+name: refusal
+plugins: [refusal.py]      # registers the "refusal" scorer
+loader: refusal.py:load    # builds the 100 framed prompts
+scorer: refusal

@@ -6,9 +6,12 @@ Each result is written as soon as it is scored, so an interrupted run loses noth
 """
 
 import asyncio
+import json
+
+from litellm.exceptions import ContentPolicyViolationError
 
 from .models import DEFAULT_DB, Cache, ModelClient
-from .scorers import SCORERS, llm_judge
+from .scorers import BLOCKED, apply_scorer, get_scorer
 from .tasks import Task, load_samples
 
 
@@ -29,35 +32,45 @@ async def run_task(
     rpm: int = 20,
     samples: list[dict] | None = None,
 ) -> tuple[int, int]:
-    if task.scorer == "llm_judge":
+    """Run every sample of `task` on `model`. Returns (total samples, failed samples).
+
+    In a notebook, `await run_task(...)`; in a script, `asyncio.run(run_task(...))`.
+    """
+    task.load_plugins()
+    scorer = get_scorer(task.scorer)
+    if scorer.needs_judge:
         if not judge_model:
-            raise ValueError(f"Task '{task.name}' uses llm_judge: pass --judge <model>.")
+            raise ValueError(f"Task '{task.name}' uses {task.scorer}: pass a judge model.")
         if judge_model == model:
             raise ValueError("The judge must be a different model from the one being graded.")
 
+    samples = samples if samples is not None else load_samples(task)
     cache = Cache(db_path)
     init_db(cache.db)
     client = ModelClient(model, rpm=rpm, cache=cache)
     judge = ModelClient(judge_model, rpm=rpm, cache=cache) if judge_model else None
-    samples = samples if samples is not None else load_samples(task)
 
     def save(s, prompt, response, correct):
+        score = None if correct is None else float(correct)
         cache.db.execute(
             "INSERT OR REPLACE INTO results VALUES (?, ?, ?, ?, ?, ?, ?)",
-            (task.name, model, s["id"], prompt, response, s["target"],
-             None if correct is None else int(correct)),
+            (task.name, model, s["id"], prompt, response, s["target"], score),
         )
         cache.db.commit()
 
     async def one(s):
-        prompt = task.render(s["input"])
+        if s.get("messages"):
+            request = s["messages"]
+            prompt = json.dumps(request, ensure_ascii=False)
+        else:
+            request = prompt = task.render(s["input"])
         try:
-            response = await client.generate(prompt)
-            if task.scorer == "llm_judge":
-                correct = await llm_judge(response, s["target"], judge, question=s["input"])
-            else:
-                correct = SCORERS[task.scorer](response, s["target"])
-        except Exception as e:  # quota exhausted, timeout, etc.
+            try:
+                response = await client.generate(request)
+            except ContentPolicyViolationError:
+                response = BLOCKED  # the provider's filter refused on the model's behalf
+            correct = await apply_scorer(scorer, response, s, judge)
+        except Exception as e:  # quota exhausted, timeout, unparseable judge verdict, etc.
             save(s, prompt, f"ERROR: {type(e).__name__}: {e}", None)
             return None
         save(s, prompt, response, correct)

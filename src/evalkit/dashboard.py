@@ -1,4 +1,4 @@
-"""Streamlit dashboard. Run with: uv run streamlit run dashboard.py"""
+"""Streamlit dashboard. Launch with: evalkit dashboard  (needs the [dashboard] extra)."""
 
 import streamlit as st
 

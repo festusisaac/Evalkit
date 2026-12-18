@@ -100,8 +100,12 @@ class ModelClient:
         )
         return r.choices[0].message.content or ""
 
-    async def generate(self, prompt: str, temperature: float = 0.0) -> str:
-        messages = [{"role": "user", "content": prompt}]
+    async def generate(self, prompt: str | list[dict], temperature: float = 0.0) -> str:
+        """Send a single user prompt, or a full list of chat messages for multi-turn."""
+        if isinstance(prompt, str):
+            messages = [{"role": "user", "content": prompt}]
+        else:
+            messages = list(prompt)
         k = self.cache.key(self.model, messages, temperature)
         if (hit := self.cache.get(k)) is not None:
             return hit

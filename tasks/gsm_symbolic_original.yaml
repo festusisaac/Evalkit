@@ -1,0 +1,16 @@
+# Robustness eval, part 1: the 100 original GSM8K questions behind GSM-Symbolic.
+# Pair with gsm_symbolic_variant.yaml, then run: evalkit robustness
+name: gsm_symbolic_original
+dataset: apple/GSM-Symbolic
+subset: main
+split: test
+input_field: original_question
+target_field: original_answer
+where: {instance: 0}    # one row per original question
+id_field: original_id   # pairs each original with its variant
+prompt_template: |
+  Solve the problem. Show brief working, then end with a line "Answer: <number>".
+  Problem: {input}
+scorer: numeric_match
+limit: 100
+seed: 42
