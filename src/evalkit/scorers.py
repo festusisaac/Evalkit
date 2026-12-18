@@ -1,4 +1,4 @@
-"""Phase 3: turn a raw response into correct / incorrect."""
+"""Turn a raw response into correct / incorrect."""
 
 import re
 

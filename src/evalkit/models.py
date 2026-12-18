@@ -1,4 +1,4 @@
-"""Phase 1: the one place that talks to LLMs.
+"""The one place that talks to LLMs.
 
 Every call goes through a SQLite cache, a per-client requests-per-minute throttle,
 a concurrency cap, and exponential backoff on transient errors.

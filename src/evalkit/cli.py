@@ -1,4 +1,4 @@
-"""Phase 6: command-line interface."""
+"""Command-line interface."""
 
 import asyncio
 

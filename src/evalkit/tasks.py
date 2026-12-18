@@ -1,4 +1,4 @@
-"""Phase 2: task definitions loaded from YAML."""
+"""Task definitions loaded from YAML."""
 
 from pathlib import Path
 from typing import Literal

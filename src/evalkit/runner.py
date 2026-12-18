@@ -1,4 +1,4 @@
-"""Phase 4: run a task against a model and store scored results.
+"""Run a task against a model and store scored results.
 
 Failed calls are stored with correct = NULL and are never cached, so re-running the
 same command retries only the failures (successes come back from the cache for free).

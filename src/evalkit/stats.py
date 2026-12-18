@@ -1,4 +1,4 @@
-"""Phase 5: accuracy with bootstrap confidence intervals, and paired model comparison."""
+"""Accuracy with bootstrap confidence intervals, and paired model comparison."""
 
 import sqlite3
 from pathlib import Path

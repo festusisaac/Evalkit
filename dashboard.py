@@ -1,4 +1,4 @@
-"""Phase 7: Streamlit dashboard. Run with: uv run streamlit run dashboard.py"""
+"""Streamlit dashboard. Run with: uv run streamlit run dashboard.py"""
 
 import streamlit as st
 
