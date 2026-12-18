@@ -21,6 +21,9 @@ from litellm.exceptions import (
 from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_exponential
 
 litellm.suppress_debug_info = True
+# Some newer models (e.g. Gemini 3.x) reject `temperature`; drop unsupported params
+# instead of failing. Those models then run at their default sampling settings.
+litellm.drop_params = True
 
 DEFAULT_DB = "evalkit.db"
 TRANSIENT_ERRORS = (
@@ -64,7 +67,7 @@ class ModelClient:
         rpm: int = 20,
         cache: Cache | None = None,
         max_concurrency: int = 4,
-        timeout: float = 60,
+        timeout: float = 120,
     ):
         self.model = model
         self.cache = cache or Cache()

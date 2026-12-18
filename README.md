@@ -13,7 +13,7 @@ _Coming soon: a real run's results table with confidence intervals._
 ```bash
 uv sync                                   # install
 cp .env.example .env                      # then add your API keys
-uv run evalkit run tasks/gsm8k.yaml -m groq/llama-3.3-70b-versatile --limit 20
+uv run evalkit run tasks/gsm8k.yaml -m groq/openai/gpt-oss-120b --limit 20
 ```
 
 ## Usage
@@ -65,3 +65,5 @@ _To be written after the first real runs._
 - Small samples (100–500 per task) give wide confidence intervals.
 - Free-tier models only; model names and quotas change often.
 - LLM-judge scoring inherits the judge model's biases.
+- Some models (e.g. Gemini 3.x) reject `temperature`; it is dropped for them, so their
+  answers are sampled at the provider's default and are not fully deterministic.

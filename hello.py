@@ -1,11 +1,15 @@
-"""Setup smoke test: uv run hello.py  (both models should answer 51)."""
+"""Setup smoke test: uv run hello.py  (every model should answer 51)."""
 
 from dotenv import load_dotenv
 from litellm import completion
 
 load_dotenv()
 
-MODELS = ["gemini/gemini-2.5-flash", "groq/llama-3.3-70b-versatile"]
+MODELS = [
+    "gemini/gemini-3.5-flash-lite",
+    "groq/openai/gpt-oss-120b",
+    "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
+]
 PROMPT = "What is 17 * 3? Answer with a number only."
 
 for model in MODELS:
