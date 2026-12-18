@@ -3,7 +3,7 @@
 This guide builds a small eval from scratch: **does a model know world capitals?** You will
 write a dataset, a task file and a custom scorer, run it on two models and compare them.
 
-You need EvalKit installed (`uv sync` in this repo, or `pip install llm-evalkit`) and at
+You need EvalKit installed (`uv sync` in this repo, or `pip install evalkit-ai`) and at
 least one API key in `.env` (see the main README).
 
 ## 1. Write the data (1 minute)

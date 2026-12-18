@@ -11,8 +11,8 @@ _Coming soon: a real run's results table with confidence intervals._
 ## Install
 
 ```bash
-pip install llm-evalkit               # import name and command: `evalkit`
-pip install "llm-evalkit[dashboard]"  # plus the Streamlit results dashboard
+pip install evalkit-ai               # import name and command: `evalkit`
+pip install "evalkit-ai[dashboard]"  # plus the Streamlit results dashboard
 ```
 
 New to EvalKit? **[Write your first eval in 5 minutes](https://github.com/festusisaac/Evalkit/blob/main/docs/first-eval.md).**

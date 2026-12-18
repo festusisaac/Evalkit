@@ -1,5 +1,5 @@
 [project]
-name = "llm-evalkit"
+name = "evalkit-ai"
 version = "0.1.0"
 description = "Evaluate and benchmark LLMs on free API tiers, with caching, plugins and honest statistics."
 readme = "README.md"

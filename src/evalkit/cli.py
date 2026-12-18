@@ -100,7 +100,7 @@ def dashboard():
     try:
         import streamlit  # noqa: F401
     except ImportError:
-        typer.echo('The dashboard needs Streamlit: pip install "llm-evalkit[dashboard]"')
+        typer.echo('The dashboard needs Streamlit: pip install "evalkit-ai[dashboard]"')
         raise typer.Exit(1) from None
     app_file = Path(__file__).with_name("dashboard.py")
     raise typer.Exit(subprocess.call([sys.executable, "-m", "streamlit", "run", str(app_file)]))
